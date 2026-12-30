@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  native:
+    name: fmt, clippy, native tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo run --locked --example quickstart
+
+  wasm:
+    name: compiled-Wasm fixture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+      # soroban-sdk 30 refuses to build a contract with an older stellar-cli.
+      - uses: stellar/stellar-cli@v30.0.1
+      - name: Build the fixture Wasm
+        run: stellar contract build --package nullcheck-reference-pool
+      - name: Run the suite against the compiled Wasm
+        run: cargo test --locked --features wasm-tests --test reference_wasm -- --nocapture
+      - name: Run the local-Wasm example
+        run: cargo run --locked --example local_wasm -- target/wasm32v1-none/release/nullcheck_reference_pool.wasm 120000
