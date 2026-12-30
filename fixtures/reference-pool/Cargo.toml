@@ -1,0 +1,20 @@
+[package]
+name = "nullcheck-reference-pool"
+description = "Synthetic privacy-pool fixture used by nullcheck. Not a real privacy pool; no cryptographic privacy."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[features]
+# Test-only fault switch used to mutation-test nullcheck. Never enable for the Wasm you ship.
+fault-injection = []
