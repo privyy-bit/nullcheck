@@ -1,0 +1,45 @@
+[workspace]
+members = [".", "fixtures/reference-pool"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/privyy-bit/nullcheck"
+rust-version = "1.91"
+
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+
+[package]
+name = "nullcheck"
+description = "Repeatable CI checks for Soroban privacy-pool contracts: accounting, proof rejection, note lifecycle, public events and TTL."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["stellar", "soroban", "privacy", "testing"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+nullcheck-reference-pool = { path = "fixtures/reference-pool", version = "0.1.0" }
+
+[dev-dependencies]
+nullcheck-reference-pool = { path = "fixtures/reference-pool", features = ["fault-injection"] }
+
+[features]
+# Enables integration tests that load the compiled reference-pool Wasm.
+wasm-tests = []
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+panic = "abort"
+codegen-units = 1
+lto = true
