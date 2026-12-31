@@ -73,6 +73,8 @@ cargo run --example local_wasm -- path/to/pool.wasm <documented-ttl-ledgers>
 
 The contract must expose `init`, `deposit`, `withdraw`, `root`, `is_known_root` and `is_spent` (see `SorobanAdapter`), and
 accept the mock proof rule, i.e. a test build with the verifier swapped out. For a real verifier, add `.with_prover(..)`.
+A contract with other entry-point names needs its own `PoolAdapter`; the [adapter walkthrough](docs/guides/custom-adapter.md)
+shows a complete one.
 
 ## Checks
 
@@ -98,7 +100,8 @@ cannot run fails the job; `Suite::optional` lets it report `unsupported` instead
 
 ## Compatibility
 
-soroban-sdk 30.0.0 (Protocol 30), pinned. Runtimes: native and compiled Wasm. Local test environment only; no network access.
+soroban-sdk 30.0.0 (Protocol 30), pinned. Rust 1.91 or later; stellar-cli 30 or later to build Wasm. Runtimes: native and
+compiled Wasm. Local test environment only; no network access. Full matrix: [docs/compatibility.md](docs/compatibility.md).
 
 ## Testing
 
@@ -117,14 +120,27 @@ extension, missing custody, any root accepted, temporary spent markers) and asse
 
 - The bundled verifier is a mock. Reports say so, and real proof verification is not covered until a verifier and published
   conformance vectors are run through `Conformance` (a [Wave issue](docs/wave-issues.md)).
-- `SorobanAdapter` calls fixed entry-point names; other pools implement `PoolAdapter`.
+- `SorobanAdapter` calls fixed entry-point names; other pools implement `PoolAdapter`. With `public-events` declared, the
+  deposit and withdrawal checks expect event kinds named `deposit` and `withdraw`.
 - Deposit authorization is not checked: the adapter mocks all auths.
 - The bundled fixture has no cryptographic privacy and must never hold real funds.
 - Not audited. Local and testnet use only.
 
 ## Documentation
 
-GitBook documentation: [docs/](docs/README.md). Open tasks: [docs/wave-issues.md](docs/wave-issues.md).
+GitBook documentation lives in [docs/](docs/README.md):
+
+| Start here | If you are |
+|---|---|
+| [Quick start](docs/quickstart.md) | running the suite for the first time |
+| [Pool maintainers](docs/guides/maintainers.md) and [Writing an adapter](docs/guides/custom-adapter.md) | integrating your own pool contract |
+| [CI engineers](docs/guides/ci-engineers.md) | adding the suite to a pipeline |
+| [Security reviewers](docs/guides/reviewers.md) and [Security and scope](docs/security-and-scope.md) | reading a report or judging what it shows |
+| [Check catalogue](docs/reference/checks.md), [API](docs/reference/api.md), [reference pool](docs/reference/reference-pool.md) | looking up exact behavior |
+| [Developer guide](docs/developer/setup.md) and [Contributors](docs/guides/contributors.md) | changing Nullcheck itself |
+| [Compatibility](docs/compatibility.md), [Limitations](docs/limitations.md), [Troubleshooting](docs/troubleshooting.md) | checking versions, gaps and errors |
+
+Open tasks: [docs/wave-issues.md](docs/wave-issues.md).
 
 ## Contributing
 

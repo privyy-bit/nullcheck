@@ -23,7 +23,7 @@ stellar contract build --package nullcheck-reference-pool
 cargo test --features wasm-tests --test reference_wasm
 ```
 
-Open tasks are described in [docs/wave-issues.md](docs/ISSUES.md).
+Open tasks are described in [docs/wave-issues.md](docs/wave-issues.md).
 
 ## Guidelines
 

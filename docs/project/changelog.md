@@ -18,3 +18,11 @@ All notable changes are documented here. Format follows
 - Synthetic reference pool with a mock verifier, and mutation tests that inject
   faults behind a test-only feature.
 - `quickstart` and `local_wasm` examples; native and compiled-Wasm CI jobs.
+- Documentation site (GitBook, `docs/`): quick start, concepts and glossary, guides for pool
+  maintainers, CI engineers, security reviewers and contributors, a full adapter walkthrough,
+  API, check, adapter, report, fixture and configuration references, security and scope,
+  compatibility, limitations, FAQ, troubleshooting and a developer guide.
+
+### Fixed
+- `CONTRIBUTING.md` linked to a non-existent `docs/ISSUES.md`; it now links to
+  `docs/wave-issues.md`.
